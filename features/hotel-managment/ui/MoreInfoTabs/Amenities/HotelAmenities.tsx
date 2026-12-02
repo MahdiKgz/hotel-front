@@ -2,6 +2,7 @@ import {
   useDeleteHotelAmenityMutation,
   useGetHotelAmenitiesQuery,
 } from "@/entities/Hotel/services/hotel.service";
+import type { TableColumnsType } from "antd";
 import { Button, Popconfirm, Table, Tag } from "antd";
 import React, { useCallback, useMemo, useState } from "react";
 import { FaCirclePlus } from "react-icons/fa6";
@@ -29,7 +30,7 @@ function HotelAmenities({ id }: HotelAmenitiesProps) {
     [deleteHotelAmenity, id],
   );
 
-  const hotelAmenitiesColumns = useMemo(
+  const hotelAmenitiesColumns = useMemo<TableColumnsType<{ id: number; isActive: boolean }>>(
     () => [
       {
         key: "title",

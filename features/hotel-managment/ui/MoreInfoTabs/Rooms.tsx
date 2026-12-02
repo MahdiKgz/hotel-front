@@ -25,7 +25,7 @@ function Rooms({ id }: { id: number }) {
         key: "status",
         dataIndex: "status",
         title: "وضعیت",
-        render: (_: unknown, record) => (
+        render: (_: unknown, record: Room) => (
           <>
             {record.status === "RESERVED" ? (
               <Tag color="red">رزرو شده</Tag>

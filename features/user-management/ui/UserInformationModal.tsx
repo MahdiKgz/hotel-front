@@ -32,7 +32,7 @@ function UserInformationModal({
     >
       <Descriptions bordered>
         <Descriptions.Item label="نام کامل">
-          {formattedUser.full_name || <Tag color="red">ثبت نشده</Tag>}
+          {formattedUser.fullName || <Tag color="red">ثبت نشده</Tag>}
         </Descriptions.Item>
         <Descriptions.Item label="ایمیل">
           {formattedUser.email || <Tag color="red">ثبت نشده</Tag>}
@@ -46,9 +46,9 @@ function UserInformationModal({
         <Descriptions.Item label="نقش">
           {(
             <Tag color={formattedUser?.role === "ADMIN" ? "green" : "blue"}>
-              {roles[formattedUser.role]}
+              {roles[formattedUser.role as keyof typeof roles]}
             </Tag>
-          ) || <Tag color="red">ثبت نشده</Tag>}
+          )}
         </Descriptions.Item>
         <Descriptions.Item label="توضیحات">
           {formattedUser.bio || <Tag color="red">ثبت نشده</Tag>}

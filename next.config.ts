@@ -5,11 +5,6 @@ const apiInternalUrl =
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  // The existing application has strict TypeScript debt that does not prevent
-  // Next.js from emitting a runnable production bundle.
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   async rewrites() {
     return [
       {

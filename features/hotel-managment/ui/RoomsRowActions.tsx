@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { Button, Popconfirm } from "antd";
 import React, { useCallback, useState } from "react";
 import { FaRegEdit, FaRegTrashAlt } from "react-icons/fa";
@@ -22,7 +23,7 @@ function RoomsRowActions({ record }: { record: Room }) {
         await deleteRoom(slug).unwrap();
         toast.success("اتاق با موفقیت حذف شد");
       } catch (err) {
-        if (err.data.message === "room NOT found !!") {
+        if (getErrorMessage(err) === "room NOT found !!") {
           toast.error("اتاق پیدا نشد.");
           return;
         }

@@ -1,7 +1,9 @@
 import { Controller, useFormContext } from "react-hook-form";
+import type { SelectProps } from "antd";
+import type { FieldValues, RegisterOptions } from "react-hook-form";
 import { Select } from "antd";
 
-function RHFSelect({ name, options, rules, placeholder, mode = "" }) {
+function RHFSelect({ name, options, rules, placeholder, mode = "" }: { name: string; options: SelectProps["options"]; rules?: RegisterOptions<FieldValues, string>; placeholder?: string; mode?: string }) {
   const { control } = useFormContext();
 
   return (

@@ -6,19 +6,24 @@ export interface AddHotelModalProps {
 }
 
 export interface Hotel {
+  id: number;
+  manager?: { fullName: string };
   name: string;
   slug: string;
   country: number;
   city: number;
   address: string;
   postalCode: string;
-  stars: string;
-  metroAccess: string;
+  stars: "1" | "2" | "3" | "4" | "5";
+  metroAccess: "YES" | "NO";
   description: string;
   manager_id: number;
 }
 
 export interface Reserve {
+  id: number;
+  roomId: number;
+  status: "RESERVED" | "CANCELLED";
   startDate: string;
   endDate: string;
   user: {

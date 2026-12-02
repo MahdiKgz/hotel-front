@@ -1,3 +1,4 @@
+import { ticketAPI } from "@/entities/Ticket/services/ticket.service";
 import { authAPI } from "@/entities/User/services/auth.service";
 import { configureStore } from "@reduxjs/toolkit";
 import profileReducer from "@/entities/User/slices/Profile.slice";
@@ -8,6 +9,7 @@ import { landingAPI } from "@/entities/Landing/services/landing.service";
 
 export const store = configureStore({
   reducer: {
+    [ticketAPI.reducerPath]: ticketAPI.reducer,
     profile: profileReducer,
     [authAPI.reducerPath]: authAPI.reducer,
     [domainAPI.reducerPath]: domainAPI.reducer,
@@ -17,6 +19,7 @@ export const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
+      .concat(ticketAPI.middleware)
       .concat(authAPI.middleware)
       .concat(domainAPI.middleware)
       .concat(hotelAPI.middleware)

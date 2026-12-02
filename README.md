@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Homa reservation frontend
 
-## Getting Started
+Next.js interface for internal hotel and flight/train/bus reservations. Includes Persian date pickers, passenger review, server price confirmation, booking history, cancellations, and role-aware reservation panels. Payments and supplier ticket issuance are not included.
 
-First, run the development server:
+## Run locally
+
+Use Node.js 24 and pnpm 10.26.1 for development and tests. The production Docker image runs Node.js 22.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the backend separately. Configure `API_INTERNAL_URL` for the backend address; the frontend proxies `/api` and `/uploads` to it. `NEXT_PUBLIC_API_URL` defaults to `/api/v1` for the shared-origin deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docker Compose and university presentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Clone [hotel-back](https://github.com/MahdiKgz/hotel-back) beside this repository. The complete Compose bundle is maintained in `hotel-back/deploy`:
 
-## Learn More
+- [Installation, secrets, backups, and updates](https://github.com/MahdiKgz/hotel-back/blob/main/deploy/README.md)
+- [Presentation seed, demo accounts, and scenarios](https://github.com/MahdiKgz/hotel-back/blob/main/deploy/PRESENTATION.md)
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm test
+pnpm exec tsc --noEmit
+pnpm build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Production builds enforce TypeScript checks. The Persian-calendar build guard runs in the Docker build.

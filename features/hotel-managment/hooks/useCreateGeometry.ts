@@ -1,9 +1,10 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useCreateHotelGeometryMutation } from "@/entities/Hotel/services/hotel.service";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
 export default function useCreateGeometry(hotelId: number) {
-  const methods = useForm({
+  const methods = useForm<{ lng: number; lat: number }>({
     mode: "all",
   });
 
@@ -18,7 +19,7 @@ export default function useCreateGeometry(hotelId: number) {
       await createHotelGeometry({ hotelId, payload }).unwrap();
       toast.success("مختصات با موفقیت ایجاد شد.");
     } catch (err) {
-      toast.error(err?.data?.message || "در ثبت مختصات ایرادی وجود دارد.");
+      toast.error(getErrorMessage(err) || "در ثبت مختصات ایرادی وجود دارد.");
     }
   };
   const {

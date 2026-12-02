@@ -27,10 +27,10 @@ interface HeaderProfileResponse {
 }
 
 const navItems = [
-  { label: "بلیط", hasMenu: true },
-  { label: "اقامت", hasMenu: true },
-  { label: "تور", href: "#offers" },
-  { label: "مجله گردشگری", href: "#inspiration" },
+  { label: "بلیت", href: "/tickets" },
+  { label: "اقامت", href: "/#search" },
+  { label: "تور", href: "/#offers" },
+  { label: "مجله گردشگری", href: "/#inspiration" },
 ];
 
 export default function Header() {
@@ -72,18 +72,17 @@ export default function Header() {
 
         <nav className="desktop-nav" aria-label="منوی اصلی">
           {navItems.map((item) => (
-            <a key={item.label} href={item.href ?? "#search"}>
+            <Link key={item.label} href={item.href ?? "/#search"}>
               {item.label}
-              {item.hasMenu && <LuChevronDown aria-hidden="true" />}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="header-actions">
-          <a href="#faq" className="support-link">
+          <Link href="/#faq" className="support-link">
             <LuCircleHelp />
             <span>مرکز پشتیبانی</span>
-          </a>
+          </Link>
           {authState === "checking" || (authState === "signed-in" && isLoading) ? (
             <span className="header-account-loading" aria-label="در حال دریافت حساب کاربری" />
           ) : authState === "signed-in" && profile ? (
@@ -112,7 +111,7 @@ export default function Header() {
                     <strong>{displayName}</strong>
                     <span>{profile.phone || "مهمان هُما"}</span>
                   </div>
-                  <Link href="/bookings" onClick={() => setAccountOpen(false)}><LuBookOpen /><span><strong>رزروهای من</strong><small>مشاهده و مدیریت سفرها</small></span></Link>
+                  <Link href="/dashboard/reserves" onClick={() => setAccountOpen(false)}><LuBookOpen /><span><strong>رزروهای من</strong><small>مشاهده و مدیریت سفرها</small></span></Link>
                   <Link href="/dashboard/profile" onClick={() => setAccountOpen(false)}><LuSettings /><span><strong>اطلاعات حساب</strong><small>ویرایش پروفایل و رمز عبور</small></span></Link>
                   <button type="button" onClick={logout}><LuLogOut /> خروج از حساب</button>
                 </div>
@@ -139,18 +138,17 @@ export default function Header() {
       {menuOpen && (
         <nav className="mobile-nav" aria-label="منوی موبایل">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
-              href={item.href ?? "#search"}
+              href={item.href ?? "/#search"}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
-              <LuChevronDown />
-            </a>
+            </Link>
           ))}
-          <a href="#faq" onClick={() => setMenuOpen(false)}>
+          <Link href="/#faq" onClick={() => setMenuOpen(false)}>
             مرکز پشتیبانی
-          </a>
+          </Link>
         </nav>
       )}
     </header>

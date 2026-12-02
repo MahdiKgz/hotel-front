@@ -1,4 +1,5 @@
 "use client";
+import { getErrorMessage } from "@/shared/lib/api-error";
 import React, { useState } from "react";
 import { Button, Popconfirm } from "antd";
 import { FaBan } from "react-icons/fa";
@@ -17,10 +18,10 @@ function UserRowActions({ id }: { id: number }) {
       await banUser(id).unwrap();
       toast.success("کاربر با موفقیت مسدود شد.");
     } catch (err) {
-      if (err.data.message === "User NOT found !!") {
+      if (getErrorMessage(err) === "User NOT found !!") {
         toast.error("کاربر پیدا نشد.");
       }
-      if (err.data.message === "User is already banned !!") {
+      if (getErrorMessage(err) === "User is already banned !!") {
         toast.error("کاربر در حال حاضر مسدود شده است.");
       }
       toast.error("در مسدود کردن کاربر مشکلی وجود دارد.");

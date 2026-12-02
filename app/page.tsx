@@ -1,5 +1,6 @@
 "use client";
 
+import TicketSearchForm from "@/features/tickets/ui/TicketSearchForm";
 import Header from "@/widgets/landing/Header";
 import AdvancedHotelSearch from "@/features/landing-search/ui/AdvancedHotelSearch";
 import { FormEvent, useState } from "react";
@@ -52,12 +53,12 @@ const faqs = [
   {
     question: "چطور می‌توانم رزرو هتل یا بلیط خودم را پیگیری کنم؟",
     answer:
-      "پس از ورود به حساب کاربری، از بخش «سفرهای من» به همه رزروها، وضعیت پرداخت و فایل بلیط دسترسی دارید. پیامک تأیید نیز بلافاصله برای شما ارسال می‌شود.",
+      "پس از ورود، از بخش «رزروهای من» می‌توانید رزروهای هتل و بلیت را پیگیری کنید. رزرو بلیت در این نسخه داخلی است و پرداخت، پیامک یا صدور بلیت انجام نمی‌شود.",
   },
   {
     question: "امکان استرداد آنلاین بلیط وجود دارد؟",
     answer:
-      "بله، برای بیشتر بلیط‌ها می‌توانید درخواست استرداد را کاملاً آنلاین ثبت کنید. مبلغ جریمه پیش از تأیید نهایی به شما نمایش داده می‌شود.",
+      "در این نسخه می‌توانید رزرو داخلی بلیت را تا پیش از زمان حرکت لغو کنید. پرداختی دریافت نمی‌شود و فرآیند استرداد وجه وجود ندارد.",
   },
   {
     question: "برای رزرو هتل چه مدارکی لازم است؟",
@@ -111,7 +112,7 @@ export default function Landing() {
 
       <section className="landing-container search-section" id="search">
         <div className="search-card">
-          <div className="service-tabs" role="tablist" aria-label="انتخاب نوع سفر">
+          <div className="service-tabs" role="group" aria-label="انتخاب نوع سفر">
             {services.map((service) => {
               const Icon = service.icon;
               return (
@@ -123,8 +124,7 @@ export default function Landing() {
                     setSearchMessage("");
                   }}
                   type="button"
-                  role="tab"
-                  aria-selected={activeService === service.id}
+                  aria-pressed={activeService === service.id}
                 >
                   <Icon />
                   <span>{service.label}</span>
@@ -135,6 +135,8 @@ export default function Landing() {
 
           {activeService === "hotel" ? (
             <AdvancedHotelSearch />
+          ) : ["flight", "train", "bus"].includes(activeService) ? (
+            <TicketSearchForm key={activeService} kind={activeService as "flight" | "train" | "bus"} />
           ) : (
             <>
               <form className="booking-form" onSubmit={submitSearch}>

@@ -1,10 +1,11 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useForm } from "react-hook-form";
 import { Hotel } from "../types/hotel.types";
 import { toast } from "react-toastify";
 import { useAddHotelMutation } from "@/entities/Hotel/services/hotel.service";
 
 export default function useAddHotel() {
-  const methods = useForm({
+  const methods = useForm<Hotel>({
     mode: "onBlur",
   });
 
@@ -22,11 +23,11 @@ export default function useAddHotel() {
       toast.success("هتل با موفقیت ایجاد شد.");
       reset();
     } catch (err) {
-      if (err.data.message === "Hotel already exists") {
+      if (getErrorMessage(err) === "Hotel already exists") {
         toast.error("هتل با این نام  یا نام اختصاری وجود دارد.");
         return;
       }
-      if (err.data.message === "manager already has one active hotel.") {
+      if (getErrorMessage(err) === "manager already has one active hotel.") {
         toast.error(
           "مسئول وارد شده نمیتواند بیش از یک هتل فعال در سامانه داشته باشد.",
         );
@@ -41,7 +42,6 @@ export default function useAddHotel() {
     isValid,
     onSubmit,
     handleSubmit,
-    isValid,
     isSubmittingForm,
   };
 }

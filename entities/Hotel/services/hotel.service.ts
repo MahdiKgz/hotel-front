@@ -126,6 +126,10 @@ export const hotelAPI = createApi({
       }),
       providesTags: ["reserves"],
     }),
+    getPanelHotelReservations: builder.query({
+      query: params => ({ url: "/reserve/panel", params }),
+      providesTags: ["reserves"],
+    }),
     getMyReservations: builder.query({
       query: () => "/reserve/me",
       providesTags: ["reserves"],
@@ -138,9 +142,9 @@ export const hotelAPI = createApi({
       invalidatesTags: ["reserves", "rooms"],
     }),
     cancelReserve: builder.mutation({
-      query: (roomId) => ({
-        url: `/reserve/${roomId}`,
-        method: "DELETE",
+      query: (reservationId) => ({
+        url: `/reserve/${reservationId}/cancel`,
+        method: "PATCH",
       }),
       invalidatesTags: ["rooms", "reserves"],
     }),
@@ -189,6 +193,7 @@ export const {
   useUploadImagesMutation,
   useGetReservesQuery,
   useGetMyReservationsQuery,
+  useGetPanelHotelReservationsQuery,
   useCreateReserveMutation,
   useCancelMyReservationMutation,
   useCancelReserveMutation,

@@ -18,10 +18,10 @@ function RoomGeneral({ room }: { room: Room }) {
           {room?.slug || <Tag color="red">ثبت نشده</Tag>}
         </Descriptions.Item>
         <Descriptions.Item label="ظرفیت">
-          {`${room?.capacity} نفر` || <Tag color="red">ثبت نشده</Tag>}
+          {`${room?.capacity} نفر`}
         </Descriptions.Item>
         <Descriptions.Item label="قیمت">
-          {`${room?.price} تومان` || <Tag color="red">ثبت نشده</Tag>}
+          {`${room?.price} تومان`}
         </Descriptions.Item>
         <Descriptions.Item label="وضعیت">
           {room?.status === "EMPTY" ? (
@@ -29,7 +29,7 @@ function RoomGeneral({ room }: { room: Room }) {
           ) : room?.status === "MAINTAIN" ? (
             <Tag color="cyan">در حال تعمیر</Tag>
           ) : (
-            <Tag color="red">رزرو شده</Tag> || <Tag color="red">ثبت نشده</Tag>
+            <Tag color="red">رزرو شده</Tag>
           )}
         </Descriptions.Item>
         <Descriptions.Item label="وضعیت آشپزخانه">
@@ -37,7 +37,7 @@ function RoomGeneral({ room }: { room: Room }) {
             <Tag color={room?.kitchen === "YES" ? "green" : "red"}>
               {KITCHEN_MAP[room?.kitchen]}
             </Tag>
-          ) || <Tag color="red">ثبت نشده</Tag>}
+          )}
         </Descriptions.Item>
         <Descriptions.Item label="تعداد سرویس بهداشتی">
           {room?.bathService || <Tag color="red">ثبت نشده</Tag>}

@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import {
   useLoginMutation,
   useVerifyOTPMutation,
@@ -46,11 +47,11 @@ export default function useLogin() {
         sessionStorage.setItem("authToken", verifyOtpResponse.token);
         window.location.href = getPostAuthRedirect();
       } catch (err) {
-        if (err.data.message === "Wrong or expired OTP") {
+        if (getErrorMessage(err) === "Wrong or expired OTP") {
           toast.error("رمز یکبار مصرف منقضی شده یا اشتباه است");
         }
         if (
-          err.data.message === "No such user is available , Register first !!"
+          getErrorMessage(err) === "No such user is available , Register first !!"
         ) {
           toast.error("کاربری پیدا نشد. ابتدا در سایت ثبت نام کنید");
         }
@@ -63,13 +64,13 @@ export default function useLogin() {
         sessionStorage.setItem("authToken", loginResponse.token);
         window.location.href = getPostAuthRedirect();
       } catch (err) {
-        if (err.data.message === "User not found !!") {
+        if (getErrorMessage(err) === "User not found !!") {
           toast.error("کاربری با این شماره تلفن پیدا نشد");
         }
-        if (err.data.message === "Username or password is incorrect !!") {
+        if (getErrorMessage(err) === "Username or password is incorrect !!") {
           toast.error("نام کاربری یا رمز عبور اشتباه است.");
         }
-        if (err.data.message === "You are banned.") {
+        if (getErrorMessage(err) === "You are banned.") {
           toast.error("شما مسدود شده اید.");
         }
       }

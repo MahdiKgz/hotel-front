@@ -1,11 +1,12 @@
 "use client";
 
+import PersianDatePicker from "@/shared/ui/PersianDatePicker";
+import { addDays, iranToday } from "@/shared/lib/persian-date";
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 import {
   LuArrowLeft,
   LuBuilding2,
-  LuCalendarDays,
   LuCheck,
   LuChevronDown,
   LuChevronLeft,
@@ -62,11 +63,7 @@ const priceFormatter = new Intl.NumberFormat("fa-IR");
 const numberFormatter = new Intl.NumberFormat("fa-IR");
 const backendOrigin = API_BASE_URL.replace(/\/api\/v1\/?$/, "");
 
-function localToday() {
-  const date = new Date();
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 10);
-}
+function localToday() { return iranToday(); }
 
 function resolveHotelImage(hotel: LandingHotel) {
   const path =
@@ -328,38 +325,11 @@ export default function AdvancedHotelSearch() {
 
           <label className="field date-field">
             <span>تاریخ ورود</span>
-            <span className="field-control">
-              <LuCalendarDays aria-hidden="true" />
-              <input
-                type="date"
-                min={today}
-                value={draft.checkIn}
-                onChange={(event) => {
-                  const checkIn = event.target.value;
-                  setDraft((current) => ({
-                    ...current,
-                    checkIn,
-                    checkOut:
-                      current.checkOut && current.checkOut <= checkIn
-                        ? ""
-                        : current.checkOut,
-                  }));
-                }}
-              />
-            </span>
+            <PersianDatePicker label="تاریخ ورود" min={today} value={draft.checkIn} onChange={checkIn => setDraft(current => ({ ...current, checkIn, checkOut: current.checkOut && current.checkOut <= checkIn ? "" : current.checkOut }))} />
           </label>
-
           <label className="field date-field">
             <span>تاریخ خروج</span>
-            <span className="field-control">
-              <LuCalendarDays aria-hidden="true" />
-              <input
-                type="date"
-                min={draft.checkIn || today}
-                value={draft.checkOut}
-                onChange={(event) => setField("checkOut", event.target.value)}
-              />
-            </span>
+            <PersianDatePicker label="تاریخ خروج" min={draft.checkIn ? addDays(draft.checkIn, 1) : today} value={draft.checkOut} onChange={value => setField("checkOut", value)} />
           </label>
 
           <div className="field passenger-field">

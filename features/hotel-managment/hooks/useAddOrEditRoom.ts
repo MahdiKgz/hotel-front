@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useForm } from "react-hook-form";
 import { Room } from "../types/room.types";
 import {
@@ -11,7 +12,7 @@ export default function useAddOrEditRoom(
   initialValues: Room | null,
   hotelId: number,
 ) {
-  const methods = useForm({
+  const methods = useForm<Room>({
     mode: "onChange",
     defaultValues: initialValues === null ? {} : { ...initialValues },
   });
@@ -47,11 +48,11 @@ export default function useAddOrEditRoom(
         return;
       }
     } catch (err) {
-      if (err.data.message === "room already exists.") {
+      if (getErrorMessage(err) === "room already exists.") {
         toast.error("اتاق در حال حاضر وجود دارد.");
       }
 
-      if (initialValues !== null && err.data.message === "room NOT found !!") {
+      if (initialValues !== null && getErrorMessage(err) === "room NOT found !!") {
         toast.error("اتاق برای ویرایش وجود ندارد");
       }
 

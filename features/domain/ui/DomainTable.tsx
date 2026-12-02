@@ -31,7 +31,7 @@ function DomainTable() {
         title: "عملیات",
         key: "actions",
         width: "33.33%",
-        render: (_, record) => (
+        render: () => (
           <span className="flex gap-2">
             <button
               className="text-blue-600 hover:text-blue-800"

@@ -1,4 +1,6 @@
-export const OSM_STYLE = {
+import type { StyleSpecification } from "maplibre-gl";
+
+export const OSM_STYLE: StyleSpecification = {
   version: 8,
   sources: {
     osm: {

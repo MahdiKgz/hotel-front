@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useUpdateProfileMutation } from "@/entities/User/services/auth.service";
 import { RootState } from "@/shared/configs/store";
 import { useForm } from "react-hook-form";
@@ -17,13 +18,13 @@ export default function useUpdateProfile() {
 
   const [updateProfile] = useUpdateProfileMutation();
 
-  const onSubmit = async (data: unknown) => {
+  const onSubmit = async (data: RootState["profile"]) => {
     const { id, avatar, ...rest } = data;
     try {
       await updateProfile(rest).unwrap();
       toast.success("اطلاعات کاربری با موفقیت به روزرسانی شد.");
     } catch (err) {
-      if (err.data.message === "User NOT found !!") {
+      if (getErrorMessage(err) === "User NOT found !!") {
         toast.error("کاربری پیدا نشد");
       }
       toast.error("در به روزرسانی اطلاعات خطایی رخ داد");

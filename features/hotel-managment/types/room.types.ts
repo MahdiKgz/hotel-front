@@ -1,4 +1,5 @@
 export interface Room {
+  hotel?: { name: string };
   name: string;
   slug: string;
   capacity: number;

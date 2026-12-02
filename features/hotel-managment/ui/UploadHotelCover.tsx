@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Upload, message, Button } from "antd";
-import type { UploadProps, UploadFile } from "antd";
+import type { UploadProps } from "antd";
 import { CloudUploadOutlined, UploadOutlined } from "@ant-design/icons";
 import { toast } from "react-toastify";
 import { useUploadCoverMutation } from "@/entities/Hotel/services/hotel.service";
@@ -12,7 +12,7 @@ function UploadHotelCover({ slug }: { slug: string }) {
   const [uploadCover, { isLoading }] = useUploadCoverMutation();
   const props: UploadProps = {
     accept: "image/*",
-    fileList: fileList as UploadFile[], // ترکیب نوع برای سازگاری با Upload.Dragger
+    fileList: fileList.map((file, index) => ({ uid: String(index), name: file.name, status: "done" as const })), // ترکیب نوع برای سازگاری با Upload.Dragger
     beforeUpload: (file) => {
       const isImage = file.type.startsWith("image/");
       if (!isImage) {

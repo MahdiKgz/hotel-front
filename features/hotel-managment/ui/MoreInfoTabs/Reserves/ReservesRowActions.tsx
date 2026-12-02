@@ -17,7 +17,7 @@ function ReservesRowActions({ row }: ReservesRowActionsProps) {
 
   const handleCancelReserve = async () => {
     try {
-      await cancelReserve(row.roomId).unwrap();
+      await cancelReserve(row.id).unwrap();
       toast.success("رزرو اتاق لغو شد.");
     } catch {
       toast.error("در لغو رزرو مشکلی وجود دارد.");
@@ -29,6 +29,7 @@ function ReservesRowActions({ row }: ReservesRowActionsProps) {
         <FaBars size={14} />
       </Button>
       <Popconfirm
+        disabled={row.status === "CANCELLED"}
         title="آیا مطمئن هستید؟"
         description="با این عمل رزرو لغو خواهد شد."
         okType="danger"
@@ -36,7 +37,7 @@ function ReservesRowActions({ row }: ReservesRowActionsProps) {
         cancelText="انصراف"
         onConfirm={handleCancelReserve}
       >
-        <Button danger type="text">
+        <Button danger type="text" disabled={row.status === "CANCELLED"}>
           <FaBan size={14} />
         </Button>
       </Popconfirm>

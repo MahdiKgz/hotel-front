@@ -1,6 +1,6 @@
 "use client";
 import { Upload, message, Button } from "antd";
-import type { UploadProps, UploadFile } from "antd";
+import type { UploadProps } from "antd";
 import React, { useState } from "react";
 import { CloudUploadOutlined, UploadOutlined } from "@ant-design/icons";
 import { useUploadAvatarMutation } from "@/entities/User/services/auth.service";
@@ -13,7 +13,7 @@ function UploadUserAvatar() {
 
   const props: UploadProps = {
     accept: "image/*",
-    fileList: fileList as UploadFile[], // ترکیب نوع برای سازگاری با Upload.Dragger
+    fileList: fileList.map((file, index) => ({ uid: String(index), name: file.name, status: "done" as const })), // ترکیب نوع برای سازگاری با Upload.Dragger
     beforeUpload: (file) => {
       const isImage = file.type.startsWith("image/");
       if (!isImage) {

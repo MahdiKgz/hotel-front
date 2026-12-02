@@ -2,7 +2,7 @@
 import React from "react";
 import { useGetOneHotelQuery } from "@/entities/Hotel/services/hotel.service";
 import { Descriptions, Tag } from "antd";
-import { Hotel } from "../types/hotel.types";
+import { Hotel } from "../../types/hotel.types";
 import { METRO_ACCESS_MAP, STARS_COUNT_MAP } from "@/constants/hotel.constant";
 
 function General({ slug }: { slug: string }) {
@@ -10,7 +10,7 @@ function General({ slug }: { slug: string }) {
     refetchOnFocus: true,
   });
 
-  const rawHotel: Hotel = oneHotelResponse?.data.hotel;
+  const rawHotel: Hotel | undefined = oneHotelResponse?.data.hotel;
 
   return (
     <div className="w-full h-full my-4">
@@ -19,7 +19,7 @@ function General({ slug }: { slug: string }) {
           {rawHotel?.name || <Tag color="red">ثبت نشده</Tag>}
         </Descriptions.Item>
         <Descriptions.Item label="نام مسئول">
-          {rawHotel?.manager?.full_name || <Tag color="red">ثبت نشده</Tag>}
+          {rawHotel?.manager?.fullName || <Tag color="red">ثبت نشده</Tag>}
         </Descriptions.Item>
         <Descriptions.Item label="علامت اختصاری">
           {rawHotel?.slug || <Tag color="red">ثبت نشده</Tag>}
@@ -29,12 +29,12 @@ function General({ slug }: { slug: string }) {
         </Descriptions.Item>
 
         <Descriptions.Item label="دسترسی به مترو">
-          {METRO_ACCESS_MAP[rawHotel?.metroAccess] || (
+          {rawHotel && METRO_ACCESS_MAP[rawHotel.metroAccess] || (
             <Tag color="red">ثبت نشده</Tag>
           )}
         </Descriptions.Item>
         <Descriptions.Item label="تعداد ستاره">
-          {STARS_COUNT_MAP[rawHotel?.stars] || <Tag color="red">ثبت نشده</Tag>}
+          {rawHotel && STARS_COUNT_MAP[rawHotel.stars] || <Tag color="red">ثبت نشده</Tag>}
         </Descriptions.Item>
         <Descriptions.Item label="آدرس">
           {rawHotel?.address || <Tag color="red">ثبت نشده</Tag>}

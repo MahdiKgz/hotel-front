@@ -10,7 +10,7 @@ import { useGetRoomsQuery } from "@/entities/Hotel/services/hotel.service";
 import { Room } from "@/features/hotel-managment/types/room.types";
 
 function AddReservationForm({ hotelId }: { hotelId: number }) {
-  const { methods, handleSubmit, isValid, onSubmit } = useAddReserve(hotelId);
+  const { methods, handleSubmit, isValid, onSubmit, isSubmittingForm } = useAddReserve(hotelId);
 
   const { data: roomsResponse } = useGetRoomsQuery(hotelId, {
     refetchOnFocus: true,
@@ -62,7 +62,8 @@ function AddReservationForm({ hotelId }: { hotelId: number }) {
           <Button
             type="primary"
             color="blue"
-            disabled={!isValid}
+            disabled={!isValid || isSubmittingForm}
+            loading={isSubmittingForm}
             htmlType="submit"
           >
             ثبت

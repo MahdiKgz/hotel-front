@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useForm } from "react-hook-form";
 import { initialValuesType } from "../ui/AddOrEditDomainForm";
 import {
@@ -38,10 +39,10 @@ export default function useAddOrEditDomain(
         return;
       }
     } catch (err) {
-      if (err.data.message === "Amenity already exists") {
+      if (getErrorMessage(err) === "Amenity already exists") {
         toast.error("امکانات از قبل وجود دارد.");
       }
-      if (err.data.message === "Amenity NOT found !!") {
+      if (getErrorMessage(err) === "Amenity NOT found !!") {
         toast.error("امکانات پیدا نشد.");
       }
       toast.error("در ایجاد یا به روزرسانی امکانات مشکلی وجود دارد.");

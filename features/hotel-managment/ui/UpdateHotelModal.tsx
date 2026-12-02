@@ -11,7 +11,8 @@ interface UpdateHotelModalProps {
 }
 
 function UpdateHotelModal({ open, setOpen, row }: UpdateHotelModalProps) {
-  const { data: oneHotelResponse } = useGetOneHotelQuery(row.slug, {
+  const { data: oneHotelResponse } = useGetOneHotelQuery(row?.slug, {
+    skip: !row,
     refetchOnFocus: true,
   });
   const hotel = oneHotelResponse?.data.hotel;

@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/shared/lib/api-error";
 import { useForm } from "react-hook-form";
 import { RegisterFormValues } from "../types/auth.types";
 import { toast } from "react-toastify";
@@ -28,7 +29,7 @@ export default function useRegister() {
         return;
       }
     } catch (err) {
-      if (err.data.message === "User already exists !!") {
+      if (getErrorMessage(err) === "User already exists !!") {
         toast.error("کاربری با این شماره تلفن وجود دارد.");
       }
     }

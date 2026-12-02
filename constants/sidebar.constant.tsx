@@ -19,6 +19,7 @@ export const adminSidebar = [
     icon: <FaUserShield />,
     url: "/dashboard/users",
   },
+  { label: "مدیریت رزروها", icon: <MdEvent size={18} />, url: "/dashboard/reserves" },
   { label: "مدیریت هتل ها", icon: <FaHotel />, url: "/dashboard/hotels" },
   { label: "مدیریت دامنه ها", icon: <FaGlobe />, url: "/dashboard/domains" },
   { label: "مدیریت نظرات", icon: <FaCommentDots />, url: "/dashboard/comments" },
@@ -36,7 +37,7 @@ export const guestSidebar = [
     url: "/dashboard",
   },
   {
-    label: "رزرو های من",
+    label: "رزروهای من",
     icon: <MdEvent size={17} />,
     url: "/dashboard/reserves",
   },

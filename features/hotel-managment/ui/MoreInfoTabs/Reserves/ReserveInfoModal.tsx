@@ -35,7 +35,7 @@ function ReserveInfoModal({ open, setOpen, reserve }: ReserveInfoModalProps) {
           {reserve?.user?.phone}
         </Descriptions.Item>
         <Descriptions.Item label="وصعیت رزرو">
-          <Tag color="green">معتبر</Tag>
+          <Tag color={reserve.status === "CANCELLED" ? "red" : "green"}>{reserve.status === "CANCELLED" ? "لغوشده" : "ثبت‌شده"}</Tag>
         </Descriptions.Item>
       </Descriptions>
     </Modal>
